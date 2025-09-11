@@ -39,18 +39,10 @@ public class Main {
         a2.setAname("Harsh");
         a2.setTech("Python");
 
-        Alien a3 = new Alien();
-        a3.setAid(103);
-        a3.setAname("Kiran");
-        a3.setTech("Java");
-
         a1.setLaptops(Arrays.asList(l1, l2));
-        a2.setLaptops(Arrays.asList(l2, l3));
-        a3.setLaptops(Arrays.asList(l1));
+        a2.setLaptops(Arrays.asList(l3));
 
-        l1.setAlien(Arrays.asList(a1, a2));
-        l1.setAlien(Arrays.asList(a1, a2));
-        l1.setAlien(Arrays.asList(a2));
+
 
         SessionFactory sf = new Configuration()
                 .addAnnotatedClass(org.example.Alien.class)
@@ -65,14 +57,18 @@ public class Main {
         session.persist(l1);
         session.persist(l2);
         session.persist(l3);
+
         session.persist(a1);
         session.persist(a2);
-        session.persist(a3);
 
         transaction.commit();
-        Alien a5 = session.get(Alien.class, 102);
-        System.out.println(a5);
+
         session.close();
+
+        Session session1 = sf.openSession();
+        Alien a5 = session1.get(Alien.class, 101);
+        //System.out.println(a5);
+
         sf.close();
 
 
